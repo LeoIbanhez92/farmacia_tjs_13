@@ -16,19 +16,24 @@ export class CategoriaService {
 
         //? SELECT * FROM tb_tema
         return this.categoriaRepository.find({
-            
+            relations: {
+                produtos: true
+            }
         });
     }
 
     //? CONSULTA POR ID
 
     async findById(id: number): Promise<Categoria> {
-        
+
         const nome = await this.categoriaRepository.findOne({
             where: {
                 id
             },
-            
+            relations: {
+                produtos: true
+            }
+
         })
 
         if (!nome)
@@ -39,24 +44,27 @@ export class CategoriaService {
 
     //! CONSULTA POR DESCRIÇÃO
 
-    async findAllByNome (nome: string): Promise<Categoria[]> {
+    async findAllByNome(nome: string): Promise<Categoria[]> {
         return this.categoriaRepository.find({
             where: {
                 nome: ILike(`%${nome}%`),
             },
-            
+            relations: {
+                produtos: true
+            }
+
         })
     }
 
     async create(nome: Categoria): Promise<Categoria> {
-        
+
 
         return await this.categoriaRepository.save(nome);
     }
 
 
     async update(nome: Categoria): Promise<Categoria> {
-        
+
 
         if (!nome.id || nome.id <= 0)
             throw new HttpException("O ID do tema é inválido", HttpStatus.BAD_REQUEST);
@@ -68,7 +76,7 @@ export class CategoriaService {
     async delete(id: number): Promise<DeleteResult> {
         await this.findById(id);
 
-        
+
         return this.categoriaRepository.delete(id);
     }
 
