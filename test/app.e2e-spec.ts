@@ -1,17 +1,27 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import request from 'supertest';
 import { AppModule } from '../src/app.module';
 
 describe('Testes Produtos e Categorias (e2e)', () => {
-
   let app: INestApplication;
   let categoriaId: number;
   let produtoId: number;
 
   beforeAll(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [AppModule],
+      imports: [
+        TypeOrmModule.forRoot({
+          type: 'sqlite',
+          database: ':memory:',
+          dropSchema: true,
+          entities: [__dirname + '/../**/*.entity{.ts,.js}'],
+          synchronize: true,
+          logging: false,
+        }),
+        AppModule,
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
