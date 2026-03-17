@@ -23,7 +23,6 @@ describe('Testes Produtos e Categorias (e2e)', () => {
     await app.close();
   });
 
-  
   it('01 - Deve Cadastrar uma nova categoria', async () => {
     const resposta = await request(app.getHttpServer())
       .post('/categorias')
@@ -50,7 +49,6 @@ describe('Testes Produtos e Categorias (e2e)', () => {
     expect(resposta.body.length).toBeGreaterThanOrEqual(1);
   });
 
-
   it('04 - Deve Cadastrar um novo produto', async () => {
     const resposta = await request(app.getHttpServer())
       .post('/produtos')
@@ -58,6 +56,7 @@ describe('Testes Produtos e Categorias (e2e)', () => {
         produto: 'Sabonete Antibacteriano',
         preco: 15.90,
         foto: 'https://unsplash.com/pt-br/fotografias/queijo-fatiado-verde-e-marrom-DlZD4V2j9oM',
+        descricao: 'Sabonete antibacteriano, ideal para limpeza diária e pele hidratada.',
         categoria: { id: categoriaId }
       });
 
@@ -90,6 +89,7 @@ describe('Testes Produtos e Categorias (e2e)', () => {
         produto: 'Sabonete Renovado',
         preco: 17.50,
         foto: 'https://unsplash.com/pt-br/fotografias/queijo-fatiado-verde-e-marrom-DlZD4V2j9oM',
+        descricao: 'Sabonete renovado, com fórmula melhorada para maior hidratação.',
         categoria: { id: categoriaId }
       });
 

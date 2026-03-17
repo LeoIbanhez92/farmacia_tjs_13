@@ -28,6 +28,12 @@ export class Produto {
     @Column({length: 255, nullable: false})
     foto: string
 
+    @Transform(({ value }: TransformFnParams) => value?.trim())
+    @IsNotEmpty({ message: "A descrição do produto não pode ser vazia" })
+    @Length(5, 500, { message: "A descrição deve ter entre 5 e 500 caracteres" })
+    @Column({ type: "text", nullable: false })
+    descricao: string;
+
     @UpdateDateColumn()
     data: Date;
     
